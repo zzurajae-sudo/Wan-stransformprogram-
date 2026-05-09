@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Transform Body & Mind — 12 Week Program</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: linear-gradient(135deg, #fff0f5 0%, #fde8d8 60%, #fdf3ec 100%); min-height: 100vh; font-family: Georgia, serif; }
+  button { font-family: Georgia, serif; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState } = React;
+
+const PHASES = {
+  foundation: { weeks: [1,2,3,4], label: "🌱 Foundation", color: "#f4a7b5" },
+  build:      { weeks: [5,6,7,8], label: "💪 Build",       color: "#e8889a" },
+  peak:       { weeks: [9,10,11,12], label: "🔥 Peak",     color: "#d4a0a8" },
+};
+const getPhase = w => w <= 4 ? "foundation" : w <= 8 ? "build" : "peak";
+
+const WEEK_DATA = {
+  1: {
+    name: "Clean Slate Week",
+    diet: {
+      breakfast: { desc: "2 scrambled eggs • 1 slice whole grain toast • ½ avocado • Green tea", cal: 340 },
+      snack1:    { desc: "1 apple • 10 almonds", cal: 130 },
+      lunch:     { desc: "Grilled chicken breast 130g • Brown rice ½ cup • Steamed broccoli • Lemon dressing", cal: 420 },
+      snack2:    { desc: "Greek yogurt 150g • 1 tsp honey", cal: 120 },
+      dinner:    { desc: "Baked salmon 150g • Steamed broccoli + zucchini • Small sweet potato", cal: 390 },
+    },
+    tips: ["Drink 2.5L water daily", "No alcohol or sodas", "Eat slowly — chew 20x per bite"],
+    gym: [
+      { day: "Day 1 (Mon)", focus: "Full Body A",   exercises: ["Leg Press 3×12","Chest Press Machine 3×12","Lat Pulldown 3×12","Shoulder Press Machine 3×10","Cable Crunch 3×15"] },
+      { day: "Day 2 (Tue)", focus: "Rest / Walk",   exercises: ["20–30 min light walk","Stretching 10 min"] },
+      { day: "Day 3 (Wed)", focus: "Full Body B",   exercises: ["Hack Squat 3×12","Seated Row 3×12","Chest Fly Machine 3×12","Leg Curl 3×12","Plank 3×30s"] },
+      { day: "Day 4 (Thu)", focus: "Rest",          exercises: ["Active recovery","Light stretching"] },
+      { day: "Day 5 (Fri)", focus: "Full Body C",   exercises: ["Smith Machine Squat 3×12","Cable Row 3×12","Incline Chest Press 3×10","Leg Extension 3×12","Ab Machine 3×15"] },
+      { day: "Day 6 (Sat)", focus: "Full Body D",   exercises: ["Hip Abductor Machine 3×15","Assisted Pull-up 3×8","Pec Deck 3×12","Romanian Deadlift 3×10","Bicycle Crunch 3×20"] },
+      { day: "Day 7 (Sun)", focus: "Rest",          exercises: ["Full rest","Meal prep for next week"] },
+    ],
+  },
+  2: {
+    name: "Protein Power Week",
